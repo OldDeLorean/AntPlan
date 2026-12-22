@@ -1,0 +1,17 @@
+name: OldDeLorean/AntPlan
+type: dataset
+author: Fedor Rodionov, Aleksandar Cvejić, Michael Birsak, John Femiani, Peter Wonka
+version: 1.0.0
+source: https://huggingface.co/datasets/OldDelorean/AntPlan
+license: https://huggingface.co/datasets/OldDelorean/AntPlan#license
+description: >-
+  AntPlan (Architect-Ant, ICLR 2027). Clean floor plan drawings with independent
+  structure, room and furniture boxes. The splits follow the detector benchmark.
+  Plan 218 lacks furniture annotations. CC BY-NC 4.0 covers annotations, not drawings.
+fiftyone:
+  version: '>=1.22.1'
+tags: [image, detection, architecture, floor-plans]
+splits: [train, validation]
+size_samples:
+  - train: 405
+  - validation: 100
