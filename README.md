@@ -1,8 +1,14 @@
 # AntPlan · ICLR 2027
 
-**505 professional floor plans with 64,333 labeled boxes.** Each drawing has separate layers for architectural structure, rooms and furniture. AntPlan accompanies [*Architect-Ant: Editable Automatic Furnishing of Architectural Floor Plans*](https://arxiv.org/abs/2606.10953) by Fedor Rodionov, Aleksandar Cvejić, Michael Birsak, John Femiani and Peter Wonka.
+**505 architectural floor plans · 64,333 bounding boxes** for structure, rooms and furniture.
 
-[Browse the drawings](https://huggingface.co/datasets/OldDelorean/AntPlan/viewer/default/train) · [Download annotations](https://huggingface.co/datasets/OldDelorean/AntPlan/tree/main/labels) · [Roboflow examples](#roboflow-examples) · [Open the notebook](AntPlan.ipynb) · [Project page](https://olddelorean.github.io/Architect-Ant/) · [RT-DETR detector](https://github.com/OldDeLorean/rtdetr-floorplan-detector)
+| Platform | What you can do | Start here |
+| --- | --- | --- |
+| **[FiftyOne](#explore-in-fiftyone)** | Search layouts and toggle annotation layers | [Quickstart](#explore-in-fiftyone) · [Interactive notebook](AntPlan.ipynb) · [Remote Dataset Zoo](#load-one-split) |
+| **[Roboflow Universe](#roboflow-examples)** | Inspect boxes and download YOLOv8 or COCO | [Structure](https://universe.roboflow.com/olddelorean/antplan-architectural-structure-detection-iclr-2027/dataset/1) · [Rooms](https://universe.roboflow.com/olddelorean/antplan-room-detection-iclr-2027/dataset/1) · [Furniture](https://universe.roboflow.com/olddelorean/antplan-furniture-detection-iclr-2027/dataset/1) |
+| **[Hugging Face](https://huggingface.co/datasets/OldDelorean/AntPlan)** | Browse drawings and overlays or get the source files | [Viewer](https://huggingface.co/datasets/OldDelorean/AntPlan/viewer/default/train) · [PNGs](https://huggingface.co/datasets/OldDelorean/AntPlan/tree/main/images) · [SVGs](https://huggingface.co/datasets/OldDelorean/AntPlan/tree/main/svg) · [Labels](https://huggingface.co/datasets/OldDelorean/AntPlan/tree/main/labels) |
+
+**Architect-Ant** · [ICLR 2027 paper](https://arxiv.org/abs/2606.10953) · [Project page](https://olddelorean.github.io/Architect-Ant/) · [RT-DETR detector](https://github.com/OldDeLorean/rtdetr-floorplan-detector) · [Citation](#rights-and-citation)
 
 [![Plan 74: the clean drawing and its structure, room and furniture boxes rendered independently](examples/plan-74.png)](AntPlan.ipynb)
 
