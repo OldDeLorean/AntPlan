@@ -2,11 +2,37 @@
 
 **505 professional floor plans with 64,333 labeled boxes.** Each drawing has separate layers for architectural structure, rooms and furniture. AntPlan accompanies [*Architect-Ant: Editable Automatic Furnishing of Architectural Floor Plans*](https://arxiv.org/abs/2606.10953) by Fedor Rodionov, Aleksandar Cvejić, Michael Birsak, John Femiani and Peter Wonka.
 
-[Browse the drawings](https://huggingface.co/datasets/OldDelorean/AntPlan/viewer/default/train) · [Download annotations](https://huggingface.co/datasets/OldDelorean/AntPlan/tree/main/labels) · [Open the notebook](AntPlan.ipynb) · [Project page](https://olddelorean.github.io/Architect-Ant/) · [RT-DETR detector](https://github.com/OldDeLorean/rtdetr-floorplan-detector)
+[Browse the drawings](https://huggingface.co/datasets/OldDelorean/AntPlan/viewer/default/train) · [Download annotations](https://huggingface.co/datasets/OldDelorean/AntPlan/tree/main/labels) · [Roboflow examples](#roboflow-examples) · [Open the notebook](AntPlan.ipynb) · [Project page](https://olddelorean.github.io/Architect-Ant/) · [RT-DETR detector](https://github.com/OldDeLorean/rtdetr-floorplan-detector)
 
 [![Plan 74: the clean drawing and its structure, room and furniture boxes rendered independently](examples/plan-74.png)](AntPlan.ipynb)
 
 **Which apartments have at least three bedrooms, a balcony and a kitchen island?** The [notebook](AntPlan.ipynb) finds 16 plans and highlights the matching objects. It tests whether labels occur in the same drawing, not whether one box contains another.
+
+## Roboflow examples
+
+**Plan 201, three detection tasks.** Click a preview to inspect the boxes and class names on Roboflow Universe. The previews are cropped from the v1 COCO exports. The downloads retain the full drawing dimensions.
+
+| [Structure · v1](https://universe.roboflow.com/olddelorean/antplan-architectural-structure-detection-iclr-2027/dataset/1) | [Rooms · v1](https://universe.roboflow.com/olddelorean/antplan-room-detection-iclr-2027/dataset/1) | [Furniture · v1](https://universe.roboflow.com/olddelorean/antplan-furniture-detection-iclr-2027/dataset/1) |
+| :---: | :---: | :---: |
+| [![Plan 201: 26 structural boxes](examples/roboflow-201-structure.png)](https://universe.roboflow.com/olddelorean/antplan-architectural-structure-detection-iclr-2027/images/4DaFcGWGTK7cziRlIPYi) | [![Plan 201: 7 room boxes](examples/roboflow-201-rooms.png)](https://universe.roboflow.com/olddelorean/antplan-room-detection-iclr-2027/images/4DaFcGWGTK7cziRlIPYi) | [![Plan 201: 31 furniture boxes](examples/roboflow-201-furniture.png)](https://universe.roboflow.com/olddelorean/antplan-furniture-detection-iclr-2027/images/4DaFcGWGTK7cziRlIPYi) |
+| 26 boxes | 7 boxes | 31 boxes |
+| [YOLOv8](https://universe.roboflow.com/olddelorean/antplan-architectural-structure-detection-iclr-2027/dataset/1/download/yolov8) · [COCO](https://universe.roboflow.com/olddelorean/antplan-architectural-structure-detection-iclr-2027/dataset/1/download/coco) | [YOLOv8](https://universe.roboflow.com/olddelorean/antplan-room-detection-iclr-2027/dataset/1/download/yolov8) · [COCO](https://universe.roboflow.com/olddelorean/antplan-room-detection-iclr-2027/dataset/1/download/coco) | [YOLOv8](https://universe.roboflow.com/olddelorean/antplan-furniture-detection-iclr-2027/dataset/1/download/yolov8) · [COCO](https://universe.roboflow.com/olddelorean/antplan-furniture-detection-iclr-2027/dataset/1/download/coco) |
+
+**Download a full layer.** Sign in to Roboflow and choose a format above, or run one of these commands in a fresh directory:
+
+```bash
+pip install roboflow==1.7.5
+roboflow auth login
+
+roboflow version download olddelorean/antplan-architectural-structure-detection-iclr-2027/1 \
+  --format yolov8 --location structure-yolov8
+roboflow version download olddelorean/antplan-room-detection-iclr-2027/1 \
+  --format coco --location rooms-coco
+roboflow version download olddelorean/antplan-furniture-detection-iclr-2027/1 \
+  --format yolov8 --location furniture-yolov8
+```
+
+Each export uses the same 100 validation plans. Structure and rooms have 405 training plans; furniture has 404 because plan 218 is unannotated. Use the class names in each export's `data.yaml` or `_annotations.coco.json` rather than assuming class IDs match the [source labels](https://huggingface.co/datasets/OldDelorean/AntPlan/tree/main/labels). Roboflow exports JPEGs and lists BY-NC-SA 4.0 for these projects. For lossless PNGs and the original annotation terms, see [Hugging Face](https://huggingface.co/datasets/OldDelorean/AntPlan#license).
 
 ## Explore in FiftyOne
 
@@ -58,11 +84,11 @@ Choose **Run All**. The notebook renders boxes from the original labels, checks 
 
 ## Annotations
 
-| Layer | Classes | Labeled plans | Boxes | Roboflow Universe |
+| Layer | Classes | Labeled plans | Boxes | Examples |
 | --- | ---: | ---: | ---: | --- |
-| Structure | 5 | 505 | 33,125 | [Walls, doors, windows, railings and junctions](https://universe.roboflow.com/olddelorean/antplan-architectural-structure-detection-iclr-2027) |
-| Rooms | 10 | 505 | 4,495 | [Room detection](https://universe.roboflow.com/olddelorean/antplan-room-detection-iclr-2027) |
-| Furniture | 92 | 504 | 26,713 | [Furniture, fixtures and appliances](https://universe.roboflow.com/olddelorean/antplan-furniture-detection-iclr-2027) |
+| [Structure](https://universe.roboflow.com/olddelorean/antplan-architectural-structure-detection-iclr-2027) | 5 | 505 | 33,125 | Walls, doors, windows, railings and junctions |
+| [Rooms](https://universe.roboflow.com/olddelorean/antplan-room-detection-iclr-2027) | 10 | 505 | 4,495 | Bedrooms, kitchens, bathrooms and balconies |
+| [Furniture](https://universe.roboflow.com/olddelorean/antplan-furniture-detection-iclr-2027) | 92 | 504 | 26,713 | Furniture, fixtures and appliances |
 
 - **Inputs:** use `images/floorplan_<id>.png`, not `overlays/`, which already shows labels. Plans 74, 201 and 500 are pink versions of the original linework, not additional samples. [Plan 211: drawing](https://huggingface.co/datasets/OldDelorean/AntPlan/blob/main/images/floorplan_211.png) · [overlay](https://huggingface.co/datasets/OldDelorean/AntPlan/blob/main/overlays/floorplan_211.png) · [schematic SVG](https://huggingface.co/datasets/OldDelorean/AntPlan/blob/main/svg/floorplan_211.svg).
 - **Geometry:** the [dataset card](https://huggingface.co/datasets/OldDelorean/AntPlan#dataset-structure) documents YOLO coordinates and per-layer class maps. Room labels are boxes, not segmentation masks. The FiftyOne conversion clips 31 boxes to the image boundary without changing the source files.
